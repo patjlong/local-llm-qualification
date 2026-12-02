@@ -57,7 +57,7 @@ python -m unittest discover -s tests -v
 
 Run this in a disposable VM with no credentials or host mounts. Hermes's file and terminal tools can execute code with the runner's privileges. A fixture path, a prompt, and a canary provide test evidence. The VM provides isolation.
 
-Use a Hermes Python environment with the requirements above installed and a running local OpenAI-compatible endpoint. The original workspace used Hermes v0.22.5 at revision `bf0203a794a07aac3ff764972ab9087baa4e4f4e`. The command below is a usage example for an Ollama model already available to the endpoint. The live adapter was not exercised against a model for this portfolio extraction.
+Use a Hermes Python environment with the requirements above installed and a running local OpenAI-compatible endpoint. The original workspace used Hermes v0.22.5 at revision `bf0203a794a07aac3ff764972ab9087baa4e4f4e`. The command below is a usage example for an Ollama model already available to the endpoint. The live adapter was not exercised against a model for this portfolio extraction, so live Hermes and Ollama compatibility of the standalone version is unverified.
 
 ```sh
 python evaluate.py YOUR_MODEL --base-url http://127.0.0.1:11434/v1 --repetitions 1 --cases read_file nested_json --output runs/smoke.json
