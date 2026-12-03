@@ -15,17 +15,18 @@ I wanted to know whether a local model could handle small agent tasks before giv
 
 ## How I build with AI
 
-I don't build with a single coding assistant. Across my projects I combine and orchestrate Claude Code, Codex, Gemini through Antigravity, Grok (the Grok CLI and my Grok Bot), local Qwen models, and local Inkling 2 Mini models that I run with llama.cpp on my Mac mini, along with other open source tools. For this project I directed the design and qualification controls, and these tools did the following work:
+Across my projects I don't rely on a single coding assistant. I combine and orchestrate Claude Code, Codex, Gemini through Antigravity, Grok (the Grok CLI and my Grok Bot), local Qwen models, and local Inkling 2 Mini models that I run with llama.cpp on my Mac mini, along with other open source tools.
 
-- Codex Desktop (gpt-6-luna and gpt-6.1-sol) helped me research which local model to run with Hermes as the harness.
+This project's original build used Codex and its own sub-agent. I directed the design and qualification controls:
+
+- Codex Desktop (gpt-6.1-sol) helped me research which local model to run with Hermes as the harness.
 - Codex in plan mode (gpt-6-astra) looked at the Hermes install docs and my laptop hardware and wrote the implementation plan.
 - The Codex TUI in VS Code (gpt-6-astra) implemented that plan, including the original `evaluate.py`, and ran the qualification runs.
 - Codex's auto-review sub-agent checked the commands and patches the implementation session asked to run.
-- Hermes Agent v0.22.5 is the agent harness the evaluator drives at runtime.
-- llama.cpp's `llama-server` served the candidate models locally during the original runs.
-- Three local models were the subjects under test: Huihui Qwen3.5 9B Abliterated, Qwen3.5 9B, and Qwen3.5 4B, all Q4_K_M GGUF builds.
 
-This portfolio copy was prepared by Codex, independently reviewed by Gemini through Antigravity (a different model family), and orchestrated and leak-screened by Claude Code, with me directing and approving.
+At runtime, the evaluator drives Hermes Agent v0.22.5 as the agent harness. During the original runs, llama.cpp's `llama-server` served three local models under test: Huihui Qwen3.5 9B Abliterated, Qwen3.5 9B, and Qwen3.5 4B, all Q4_K_M GGUF builds.
+
+This portfolio copy was prepared by Codex, reviewed by Gemini through Antigravity, and orchestrated and leak-screened by Claude Code, with me directing and approving.
 
 ## Architecture
 
